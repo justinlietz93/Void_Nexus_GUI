@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 55%;
+    
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 55%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 55%;
+    
+    --primary: 180 100% 45%;
+    --primary-foreground: 0 0% 10%;
+    
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 60%;
+    
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 40%;
+    
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 60%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 55%;
+    
+    --border: 0 0% 18%;
+    --input: 0 0% 16%;
+    --ring: 180 100% 45%;
+    
+    --radius: 0.3rem;
+    
+    /* Void Nexus Custom */
+    --nexus-black: #000000;
+    --nexus-dark: #0a0a0a;
+    --nexus-surface: #121212;
+    --nexus-elevated: #1a1a1a;
+    --nexus-hover: #1f1f1f;
+    
+    --nexus-border: #2d2d2d;
+    --nexus-border-subtle: #1a1a1a;
+    
+    --nexus-cyan: #22d3ee;
+    --nexus-cyan-muted: #0891b2;
+    --nexus-cyan-dim: #164e63;
+    
+    --nexus-green: #34d399;
+    --nexus-green-muted: #10b981;
+    
+    --nexus-orange: #fb923c;
+    --nexus-purple: #a78bfa;
+    
+    --nexus-text-primary: #9ca3af;
+    --nexus-text-secondary: #6b7280;
+    --nexus-text-tertiary: #4b5563;
+    --nexus-text-dim: #374151;
+    
+    --status-proven: #10b981;
+    --status-plausible: #0891b2;
+    --status-active: #f59e0b;
+    --status-spec: #8b5cf6;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[--nexus-black] text-[--nexus-text-primary];
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--nexus-text-primary) !important;
+  }
+
+  /* Force no white colors anywhere */
+  * {
+    color: inherit;
+  }
+
+  /* Override any white text */
+  *:not(canvas) {
+    color: var(--nexus-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--nexus-text-primary);
+  }
+
+  h1 {
+    @apply text-2xl tracking-tight;
+    font-weight: 600;
+  }
+
+  h2 {
+    @apply text-xl tracking-tight;
+    font-weight: 600;
+  }
+
+  h3 {
+    @apply text-lg;
+    font-weight: 600;
+  }
+
+  h4 {
+    @apply text-base;
+    font-weight: 600;
+  }
+
+  p {
+    @apply text-sm text-[--nexus-text-secondary] leading-relaxed;
+  }
+
+  code {
+    @apply text-xs font-mono bg-[--nexus-surface] px-1.5 py-0.5 rounded;
+    color: var(--nexus-cyan-muted);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--nexus-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--nexus-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #303030;
+  }
+
+  ::selection {
+    background: var(--nexus-cyan-dim);
+    color: var(--nexus-cyan-muted);
+  }
+}
+
+@layer components {
+  .nexus-panel {
+    @apply bg-[--nexus-surface] border border-[--nexus-border-subtle];
+  }
+
+  .nexus-card {
+    @apply bg-[--nexus-dark] border border-[--nexus-border-subtle] rounded-md p-3;
+    transition: all 0.15s ease;
+  }
+
+  .nexus-card:hover {
+    @apply bg-[--nexus-surface] border-[--nexus-border];
+  }
+
+  .nexus-input {
+    @apply bg-[--nexus-elevated] border border-[--nexus-border] rounded px-3 py-1.5;
+    @apply text-sm text-[--nexus-text-primary] placeholder:text-[--nexus-text-dim];
+    @apply focus:outline-none focus:border-[--nexus-cyan-muted];
+    transition: all 0.15s ease;
+  }
+
+  .nexus-button {
+    @apply bg-[--nexus-elevated] border border-[--nexus-border] rounded px-3 py-1.5;
+    @apply text-xs text-[--nexus-text-secondary];
+    @apply hover:bg-[--nexus-hover] hover:text-[--nexus-text-primary] hover:border-[--nexus-cyan-muted];
+    transition: all 0.15s ease;
+  }
+
+  .nexus-button-primary {
+    @apply bg-[--nexus-surface] border-[--nexus-cyan-muted] text-[--nexus-cyan-muted];
+    @apply hover:bg-[--nexus-elevated] hover:border-[--nexus-cyan];
+  }
+
+  .nexus-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium;
+    @apply border bg-[--nexus-surface];
+  }
+
+  .nexus-badge-proven {
+    @apply border-[#065f46]/40 text-[--status-proven] bg-[#064e3b]/20;
+  }
+
+  .nexus-badge-plausible {
+    @apply border-[#075985]/40 text-[--status-plausible] bg-[#0c4a6e]/20;
+  }
+
+  .nexus-badge-active {
+    @apply border-[#92400e]/40 text-[--status-active] bg-[#78350f]/20;
+  }
+
+  .nexus-badge-spec {
+    @apply border-[#5b21b6]/40 text-[--status-spec] bg-[#4c1d95]/20;
+  }
+
+  .nexus-grid-bg {
+    background-image: 
+      linear-gradient(var(--nexus-border-subtle) 0.5px, transparent 0.5px),
+      linear-gradient(90deg, var(--nexus-border-subtle) 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+  }
+
+  .nexus-status-dot {
+    @apply w-1.5 h-1.5 rounded-full;
+  }
+
+  .nexus-glow-cyan {
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.05);
+  }
+}
+
+@layer utilities {
+  .text-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-feature-settings: 'liga', 'calt';
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
